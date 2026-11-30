@@ -8,9 +8,9 @@
    ========================================================== */
 
 #lyca-spotlight {
-    /* Lyca Mobile's own brand colours (same as css/lyca-mobile.css) */
-    --lyca-navy: #222453;
-    --lyca-green: #09dd7d;
+    /* Lyca Mobile's own brand colours, as used on lycamobile.se */
+    --lyca-navy: #21264e;
+    --lyca-green: #08dc7d;
 
     position: relative;
     overflow: hidden;
@@ -57,7 +57,9 @@ html[data-lang="ta"] #lyca-spotlight .ls-badge { letter-spacing: normal; text-tr
 #lyca-spotlight .ls-logo {
     position: relative;
     display: block;
-    width: clamp(220px, 34vw, 340px);
+    box-sizing: border-box;
+    width: clamp(240px, 36vw, 380px);
+    padding: clamp(22px, 3vw, 34px) clamp(26px, 3.6vw, 42px);   /* clear space around the logo */
     border-radius: 16px;
     overflow: hidden;
     background: var(--lyca-navy);
@@ -143,5 +145,5 @@ html[data-lang="ta"] #lyca-spotlight .ls-line { line-height: 1.6; }
 
 @media (max-width: 600px) {
     #lyca-spotlight { gap: 12px; }
-    #lyca-spotlight .ls-logo { width: min(78vw, 300px); }
+    #lyca-spotlight .ls-logo { width: min(80vw, 320px); }
 }

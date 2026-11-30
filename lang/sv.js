@@ -519,6 +519,10 @@ window.STK_TRANSLATIONS.sv = {
         "Håll kontakten med dem som betyder mest, här i Sverige och där hemma. Kontantkort utan bindningstid, 5G ingår och utlandsminuter i de flesta paket.",
     "See packages and prices":
         "Se paket och priser",
+    "Premium partner":
+        "Premiumpartner",
+    "We are proud to be supported by <strong>Lyca Mobile</strong>":
+        "Vi är stolta över att stöttas av <strong>Lyca Mobile</strong>",
     "Why Lyca Mobile?":
         "Varför Lyca Mobile?",
     "Tamil Nadu · Sri Lanka":

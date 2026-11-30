@@ -519,6 +519,10 @@ window.STK_TRANSLATIONS.ta = {
         "இங்கே சுவீடனிலும் தாயகத்திலும் உங்களுக்கு முக்கியமானவர்களுடன் நெருக்கமாக இருங்கள். ஒப்பந்தம் இல்லாத ப்ரீபெய்ட் சேவை, 5G உட்பட, பெரும்பாலான தொகுப்புகளில் வெளிநாட்டு அழைப்பு நிமிடங்கள்.",
     "See packages and prices":
         "தொகுப்புகளையும் விலைகளையும் பாருங்கள்",
+    "Premium partner":
+        "முதன்மைக் கூட்டாளர்",
+    "We are proud to be supported by <strong>Lyca Mobile</strong>":
+        "<strong>Lyca Mobile</strong> எங்களுக்கு ஆதரவளிப்பதில் பெருமிதம் கொள்கிறோம்",
     "Why Lyca Mobile?":
         "ஏன் Lyca Mobile?",
     "Tamil Nadu · Sri Lanka":

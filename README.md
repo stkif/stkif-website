@@ -76,6 +76,10 @@ Each spot can also take a list of pictures (one is picked at random) or `""` to 
 
 `sponsors.html` thanks every sponsor, the About and home pages show their logos, and `lyca-mobile.html` is a page of its own for Lyca Mobile. Everything comes from one list, `sponsors/sponsors-list.js`. See `sponsors/README.md` to add or remove a sponsor or give one their own page.
 
+## GALLERY (PHOTOS AND VIDEOS FROM THE TEAM)
+
+Team members upload photos and videos to a Google Drive folder, an approver moves the ones that may be shown to an "Approved" folder, and they appear on `gallery.html` within about an hour, compressed to WebP (photos) and 720p MP4 (videos) with location data removed. No GitHub account is needed for the team. How the team uses it: `gallery/README.md`. One-time setup: `tools/photo-uploads/SETUP.md`.
+
 ## EVENTS
 
 When an event has passed, move its card from the list on `events.html` (and the home page) into the "Past events" section on `events.html`, and point the "Next event" box at the top of the home page (and `experience.html`) to the next one. The home page poster popup is set in `js/poster.js`.

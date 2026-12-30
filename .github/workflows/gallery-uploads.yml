@@ -1,0 +1,53 @@
+# Converts approved photos and videos in uploads/ into small WebP/MP4 files,
+# adds them to the Gallery page, and republishes the site.
+# See gallery/README.md for how the team adds photos.
+name: Add photos to gallery
+
+on:
+  push:
+    branches: [main]
+    paths: ["uploads/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: gallery-uploads
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  process:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install image and video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick libheif1 libheif-plugin-libde265 ffmpeg > /dev/null
+
+      - name: Convert uploads
+        run: node tools/process-uploads.js
+
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A gallery uploads
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+            exit 0
+          fi
+          count=$(git diff --cached --name-only --diff-filter=A -- 'gallery/*.webp' 'gallery/*.mp4' | grep -v -e '-640.webp' -e '-poster.webp' | wc -l)
+          git config user.name "stkif-gallery-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Gallery: add ${count} photo(s)/video(s)"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          # A push made by this workflow does not start a Pages build by itself, so ask for one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null || echo "::warning::Could not start a Pages build. The site updates with the next change, or run it from Settings > Pages."

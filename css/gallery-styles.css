@@ -37,3 +37,51 @@ section#gallery {
       padding: 0;
       text-align: center;
     }
+/* Albums added by the team (js/gallery.js) */
+
+#gallery-albums {
+  width: 100%;
+}
+
+  .gallery-album {
+    margin: 0 auto 3rem;
+  }
+
+    .gallery-album .gallery-grid-container {
+      columns: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 380px));
+      justify-content: center;
+      gap: 18px;
+      align-items: start;
+      max-width: 1200px;
+    }
+
+      .gallery-album div.gallery-image-container {
+        margin: 0;
+      }
+
+    .gallery-album-title {
+      text-align: center;
+      margin: 0 0 1.25rem;
+      color: var(--stk-green);
+    }
+
+    .gallery-album .gallery-full-link {
+      display: block;
+      border-radius: 10px;
+    }
+
+    .gallery-album .gallery-full-link:focus-visible {
+      outline: 3px solid var(--stk-gold);
+      outline-offset: 2px;
+    }
+
+    .gallery-album img,
+    .gallery-album video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: var(--stk-gold-soft);
+    }
